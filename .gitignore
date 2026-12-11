@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+# exported from the app while testing
+*.stl
+lamp-project*.json
+lamp-cut-templates*.svg
+lamp-snapshot*.png
+.claude/

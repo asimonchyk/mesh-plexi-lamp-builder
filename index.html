@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesh and plexi lamp builder</title>
+<meta name="description" content="Browser 3D modeler for lamp prototypes made of stainless steel wire mesh and plexiglass sheets, with material-true sculpting.">
+<meta name="theme-color" content="#e8e6e2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+ <div id="view"><div id="loading">Loading the 3D workshop…</div></div>
+
+ <div id="top" class="panel" role="toolbar" aria-label="Tools">
+  <button class="tb mob" id="bLayers" title="Layers">Layers</button>
+  <button class="tb" data-tool="orbit" title="Orbit view (O)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12c0-3 4-6 9-6s9 3 9 6-4 6-9 6"/><path d="M9 15l3 3-3 3"/></svg>View</button>
+  <button class="tb" data-tool="move" title="Move layer: drag up/down for height, sideways to rotate (M)"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3"/></svg>Move</button>
+  <button class="tb" data-tool="grab" title="Grab and pull the sheet (G)"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 013 0v5M11 10V4a1.5 1.5 0 013 0v6M14 10V5.5a1.5 1.5 0 013 0V14a6 6 0 01-6 6h-1a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.3-1.9L8 14"/></svg>Grab</button>
+  <button class="tb" data-tool="push" title="Push out, Shift pulls in (P)"><svg viewBox="0 0 24 24"><path d="M4 17c4-8 12-8 16 0"/><path d="M12 4v8M9 9l3 3 3-3"/></svg>Push</button>
+  <button class="tb" data-tool="crumple" title="Crumple (C)"><svg viewBox="0 0 24 24"><path d="M3 14l3-5 3 6 3-8 3 7 3-4 3 4"/></svg>Crumple</button>
+  <button class="tb" data-tool="smooth" title="Smooth (S)"><svg viewBox="0 0 24 24"><path d="M3 14c3-4 6-4 9 0s6 4 9 0"/></svg>Smooth</button>
+  <span class="sep"></span>
+  <label class="mini">Brush <input type="range" id="bSize" min="2" max="40" step="0.5" value="9"></label>
+  <label class="mini">Strength <input type="range" id="bStr" min="0.05" max="1" step="0.05" value="0.5"></label>
+  <label class="mini">Symmetry <select id="bSym" style="height:24px;border:1px solid var(--line);border-radius:6px;background:transparent"><option value="1">off</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+  <button class="tb on" id="bPhys" title="Keep the material from stretching while you sculpt">Real material</button>
+  <button class="tb" id="bCheck" title="Colour the model by formability (K)">Check</button>
+  <span class="sep"></span>
+  <button class="tb" id="bUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-4"/></svg></button>
+  <button class="tb" id="bRedo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h4"/></svg></button>
+  <button class="tb" id="bMenu" title="Save and export">Export</button>
+  <button class="tb mob" id="bEdit" title="Edit layer">Edit</button>
+ </div>
+
+ <div id="menu" class="panel">
+  <button data-x="png">Snapshot image<small>PNG of the current view</small></button>
+  <button data-x="svg">Cut templates<small>SVG at 1:1 scale, with sizes</small></button>
+  <button data-x="stl">3D model<small>STL in millimetres</small></button>
+  <button data-x="json">Save project<small>JSON file you can open later</small></button>
+  <button data-x="open">Open project…<small>Load a saved JSON file</small></button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+ </div>
+
+ <aside id="left" class="panel" aria-label="Lamp and layers">
+  <h1>Lamp builder</h1>
+  <p class="sub">Wire mesh and plexiglass, layer by layer</p>
+  <h2>Start from</h2>
+  <div class="preset" id="presets"></div>
+  <h2>Layers</h2>
+  <ul class="layers" id="layerList"></ul>
+  <div class="row" style="margin-top:6px"><button class="btn pri" id="addMesh">+ Mesh sheet</button><button class="btn pri" id="addPlexi">+ Plexi sheet</button></div>
+  <h2>Lamp</h2>
+  <div class="f"><label for="gFix">Fixture</label><select id="gFix"><option value="pendant">Pendant</option><option value="table">Table lamp</option><option value="none">Bulb only</option></select></div>
+  <div class="f"><label for="gBulb">Bulb</label><select id="gBulb"></select></div>
+  <div class="row"><button class="btn" id="gLight">Light on</button><button class="btn" id="gScene">Night</button></div>
+  <h2>Whole lamp</h2>
+  <div class="facts" id="totals"></div>
+  <div id="bom" class="note"></div>
+ </aside>
+
+ <aside id="right" class="panel" aria-label="Selected layer"><div id="props"></div></aside>
+
+ <div id="legend"><span><i style="background:var(--ok)"></i>formable</span><span><i style="background:var(--warn)"></i>near the limit</span><span><i style="background:var(--bad)"></i>too tight, stretched or too hot</span></div>
+ <div id="hint">Drag a sheet to sculpt · drag empty space to orbit · scroll to zoom · Shift reverses Push</div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><div id="mBody"></div><div class="row" style="margin-top:10px"><button class="btn" id="mCopy">Copy</button><button class="btn pri" id="mClose">Close</button></div></div></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

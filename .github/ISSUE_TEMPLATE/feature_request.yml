@@ -1,0 +1,15 @@
+name: Feature or material request
+description: Suggest a tool, a new material, or better physical data
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Material data or references
+      description: For new meshes or sheets, add aperture, wire diameter, thickness, supplier data sheets, etc.

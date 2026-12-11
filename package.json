@@ -1,0 +1,16 @@
+{
+  "name": "mesh-plexi-lamp-builder",
+  "version": "1.0.0",
+  "description": "Browser 3D modeler for lamp prototypes made of stainless steel wire mesh and plexiglass sheets.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve@14 -l 8080 .",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["three.js", "lighting-design", "wire-mesh", "plexiglass", "3d-modeling", "prototyping"]
+}

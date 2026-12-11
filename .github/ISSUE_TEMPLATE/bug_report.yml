@@ -1,0 +1,30 @@
+name: Bug report
+description: Something in the builder does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load the "Cloud" preset
+        2. Select the Grab tool…
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 131 on macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Project file or screenshot
+      description: Attach the JSON from Export → Save project if it helps reproduce the problem.
