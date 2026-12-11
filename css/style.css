@@ -47,6 +47,9 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:-.01em}
 .f output{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
 .f select{grid-column:2/4;height:32px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:0 6px}
 .f select option{background:var(--bg)}
+.f input[type=color]{width:100%;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+.f .btn.sm{padding:3px 4px}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
 input[type=range]{width:100%;accent-color:var(--acc);height:24px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
 .facts div{border:1px solid var(--line);border-radius:9px;padding:6px 8px}

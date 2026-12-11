@@ -85,7 +85,7 @@ const G={fixture:'pendant',bulb:'led4',light:true,night:false};
 const UI={tool:'grab',size:9,str:.5,sym:1,physics:true,check:false};
 
 function defaults(kind){
- const b={id:uid++,kind,name:'',shape:'disc',w:50,d:50,cup:0,ruffle:4,waves:4,phase:0,twist:0,lift:0,noise:.35,seed:1+Math.floor(Math.random()*90),x:0,y:0,z:0,rotY:Math.round(Math.random()*360),tiltX:0,tiltZ:0,visible:true};
+ const b={id:uid++,kind,name:'',shape:'disc',w:50,d:50,cup:0,ruffle:4,waves:4,phase:0,twist:0,lift:0,noise:.35,seed:1+Math.floor(Math.random()*90),x:0,y:0,z:0,rotY:Math.round(Math.random()*360),tiltX:0,tiltZ:0,visible:true,color:''};
  return kind==='mesh'?{...b,mesh:'m60',ap:.25,wire:.17,metal:'steel'}:{...b,finish:'opal',thick:2,form:'heat',noise:.15,ruffle:5};
 }
 function ensureRT(L){
@@ -138,10 +138,11 @@ function recompute(L,it=70){ensureRT(L);rebase(L);deform(L);relax(L,it,null,L.rt
 function finish(L){const g=L.rt.geo;g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();dirty.add(L)}
 function syncOff(L){const P=L.rt.P,D=L.rt.def,o=L.off;for(let i=0;i<NV*3;i++)o[i]=P[i]-D[i]}
 function place(L){const g=L.rt.group;g.position.set(L.x,L.y,L.z);g.rotation.set(L.tiltX*Math.PI/180,L.rotY*Math.PI/180,L.tiltZ*Math.PI/180,'YXZ');g.visible=L.visible;g.updateMatrixWorld(true);dirty.add(L)}
+function baseColor(L){return L.color||(L.kind==='mesh'?METALS[L.metal].c:PLEXI[L.finish].c)}
 function styleMat(L){
  const m=L.rt.mat,u=m.userData.u;
- if(L.kind==='mesh'){const M=METALS[L.metal];m.color.set(M.c);m.metalness=M.m;m.roughness=M.r;m.opacity=1;m.depthWrite=false;u.uMesh.value=1;u.uPitch.value=L.ap+L.wire;u.uWire.value=L.wire;u.uGlowK.value=L.metal==='black'?.12:.35}
- else{const F=PLEXI[L.finish],t=L.thick;m.color.set(F.c);m.metalness=0;m.roughness=F.r;u.uMesh.value=0;
+ if(L.kind==='mesh'){const M=METALS[L.metal];m.color.set(baseColor(L));m.metalness=M.m;m.roughness=M.r;m.opacity=1;m.depthWrite=false;u.uMesh.value=1;u.uPitch.value=L.ap+L.wire;u.uWire.value=L.wire;u.uGlowK.value=L.metal==='black'?.12:.35}
+ else{const F=PLEXI[L.finish],t=L.thick;m.color.set(baseColor(L));m.metalness=0;m.roughness=F.r;u.uMesh.value=0;
   const op={opal:Math.min(.97,.8+.04*t),frosted:.42+.06*t,clear:.14,amber:.45,smoke:.55}[L.finish];
   m.opacity=op;m.depthWrite=op>.85;u.uGlowK.value={opal:1.15*(1-.05*t),frosted:.65,clear:.06,amber:.55,smoke:.1}[L.finish]}
  m.needsUpdate=true;
@@ -268,7 +269,7 @@ $('#gFix').onchange=e=>{pushUndo();G.fixture=e.target.value;buildFixture();save(
 $('#gBulb').onchange=e=>{pushUndo();G.bulb=e.target.value;syncLamp();renderAll();save()};
 $('#gLight').onclick=()=>{G.light=!G.light;syncLamp();save()};
 $('#gScene').onclick=()=>{G.night=!G.night;syncLamp();save()};
-function swatch(L){return L.kind==='mesh'?METALS[L.metal].c:PLEXI[L.finish].c}
+const swatch=baseColor;
 function meshName(L){return L.mesh==='custom'?`Mesh ${fmt(25.4/(L.ap+L.wire),0)}`:MESHES.find(m=>m.id===L.mesh).name.split(' ·')[0]}
 function desc(L){return (L.kind==='mesh'?`${meshName(L)} · ${METALS[L.metal].n}`:`${fmt(L.thick,1)} mm ${PLEXI[L.finish].n}`)+` · ${L.w}×${L.d} ${L.shape==='disc'?'disc':'sheet'}`}
 function renderLayers(){
@@ -303,8 +304,9 @@ function renderProps(){
  const mat=L.kind==='mesh'
   ?select('mesh','Mesh',MESHES.map(m=>[m.id,m.name]),L.mesh)+MESHF.map(f=>slider(f,L)).join('')+select('metal','Finish',Object.entries(METALS).map(([k,m])=>[k,m.n]),L.metal)
   :select('finish','Finish',Object.entries(PLEXI).map(([k,m])=>[k,m.n]),L.finish)+select('thick','Thickness',[1,1.5,2,3,4,5].map(t=>[t,t+' mm']),L.thick)+select('form','Forming',[['heat','Heat-formed (oven / heat gun)'],['cold','Cold-bent (no heat)']],L.form);
+ const colour=`<div class="f"><label for="p_color">Colour</label><input type="color" id="p_color" data-k="color" value="${baseColor(L)}"><button class="btn sm" id="aColor" title="Back to the colour of the finish"${L.color?'':' disabled'}>Reset</button></div>`;
  $('#props').innerHTML=`<h1 id="pName">${esc(L.name)}</h1><p class="sub">${L.kind==='mesh'?'Woven stainless wire mesh':'Acrylic sheet (PMMA)'}</p>
- <h2>Material</h2>${mat}<div class="facts" id="facts"></div><ul class="chk" id="chk"></ul>
+ <h2>Material</h2>${mat}${colour}<div class="facts" id="facts"></div><ul class="chk" id="chk"></ul>
  <div class="row"><button class="btn" id="aRelax" title="Pull the shape back to what the real sheet allows">Make it real</button><button class="btn" id="aFlat">Clear sculpting</button></div>
  <h2>Sheet as cut</h2>${select('shape','Shape',[['disc','Disc / oval'],['rect','Rectangle']],L.shape)}${SHEET.map(f=>slider(f,L)).join('')}
  <h2>Form</h2>${FORM.map(f=>slider(f,L)).join('')}<div class="row"><button class="btn sm" id="aRand">Random form</button></div>
@@ -332,15 +334,18 @@ $('#right').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||!
  if(!sDirty){pushUndo();sDirty=true}
  let v=t.type==='range'||k==='thick'?parseFloat(t.value):t.value;L[k]=v;
  if(t.type==='range'){const f=[...FORM,...PLACE,...SHEET,...MESHF].find(f=>f[0]===k);$('#o_'+k).textContent=fmt(v,f[4]<.1?2:f[4]<1?1:0)+f[5]}
+ if((k==='finish'||k==='metal')&&L.color){L.color='';renderProps()}
  if(k==='mesh'&&v!=='custom'){const m=MESHES.find(m=>m.id===v);L.ap=m.a;L.wire=m.d;renderProps()}
  if((k==='ap'||k==='wire')&&L.mesh!=='custom'){L.mesh='custom';$('#p_mesh').value='custom'}
- if(PLACE.some(f=>f[0]===k))place(L);else{styleMat(L);if(k==='form'||k==='finish'||k==='thick')L.rt.bkey='';recompute(L,t.type==='range'?24:70)}
+ if(k==='color'){styleMat(L);$('#aColor').disabled=false}
+ else if(PLACE.some(f=>f[0]===k))place(L);else{styleMat(L);if(k==='form'||k==='finish'||k==='thick')L.rt.bkey='';recompute(L,t.type==='range'?24:70)}
  renderLayers();renderTotals();
 });
-$('#right').addEventListener('change',e=>{sDirty=false;const k=e.target.dataset.k;if(sel&&k&&!PLACE.some(f=>f[0]===k))recompute(sel);save()});
+$('#right').addEventListener('change',e=>{sDirty=false;const k=e.target.dataset.k;if(sel&&k&&k!=='color'&&!PLACE.some(f=>f[0]===k))recompute(sel);save()});
 $('#right').addEventListener('click',e=>{const id=e.target.id,L=sel;if(!L)return;
  if(id==='aDup')addLayer(L.kind,L);
  if(id==='aDel')delLayer(L);
+ if(id==='aColor'){pushUndo();L.color='';styleMat(L);renderLayers();renderProps();save()}
  if(id==='aFlat'){pushUndo();L.off.fill(0);recompute(L);save()}
  if(id==='aRand'){pushUndo();Object.assign(L,{cup:+(Math.random()*1.2-.6).toFixed(2),ruffle:+(2+Math.random()*9).toFixed(1),waves:2+Math.floor(Math.random()*5),phase:Math.floor(Math.random()*360),twist:+(Math.random()*2-1).toFixed(2),lift:+(Math.random()*.6-.2).toFixed(2),noise:+(.2+Math.random()*.7).toFixed(2),seed:1+Math.floor(Math.random()*98)});recompute(L);renderProps();save()}
  if(id==='aRelax'){pushUndo();relax(L,80);syncOff(L);finish(L);save()}
