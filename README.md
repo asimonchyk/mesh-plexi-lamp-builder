@@ -8,6 +8,18 @@ Sketch lamp prototypes in the browser from **stainless steel woven wire mesh** a
 
 No build step and no install: it is a static page using [three.js](https://threejs.org/) from a CDN.
 
+## For designers
+
+Anyone who has worked with woven wire mesh knows the moment. The sketch promised a soft, petal-like bloom; the sheet on the bench has other plans. It puckers where it should fold, refuses the curve you drew, and the offcut bin fills with expensive lessons. Acrylic is less forgiving still: push a cold sheet past its limit and it simply cracks.
+
+This tool moves that negotiation onto the screen. Begin with a flat sheet, a fine stainless mesh or an opal plexi disc, and coax it into shape: cup it into a dome, run a ruffle around the rim, give it a twist, lift the centre. Then pick up a brush and work it by hand, pressing a fold here, crumpling an edge there. Switch on radial symmetry and every gesture repeats around the axis, so a flower pendant takes minutes rather than an afternoon.
+
+What sets it apart from an ordinary 3D sketchpad is that the sheet behaves like the real thing. Every form is relaxed against the limits of the actual material: mesh drapes and shears the way woven wire does while its wires refuse to stretch, and acrylic bends only as far as a real sheet will. Choose a mesh from the catalogue or type in your own cell size and wire, and the weight, stiffness, light transmission and tightest bend follow. Press `K` and the model answers in green, amber and red, marking where the sheet would have to stretch, where a bend is too tight and where acrylic sits too close to a hot bulb.
+
+Layering is where the ideas come. Nest a mesh form inside an opal plexi bowl, hang it as a pendant or stand it as a table lamp, then switch to the night scene and watch an LED filament glow through both. Because see-through depends on the viewing angle, folds read denser and darker, as they do in the studio.
+
+When a design holds up, it leaves the screen with you: 1:1 SVG cut templates with dimensions and weights, ready for the laser or the shears; an STL in millimetres; a PNG for the mood board; and a project file to come back to.
+
 ## Features
 
 - **Layers**: add mesh or plexi sheets (disc/oval or rectangle), duplicate, hide, delete, stack by height, rotate and tilt.
@@ -46,6 +58,8 @@ To publish, enable **GitHub Pages → Source: GitHub Actions** in the repository
 | Undo / redo | `Ctrl/Cmd+Z` / `Ctrl/Cmd+Shift+Z` |
 | Delete layer | `Delete` |
 
+![Ghost table lamp at night: crumpled mesh crown and core inside an opal plexi bowl, lit by an LED filament bulb](docs/ghost-table-lamp-night.png)
+
 ## How the material model works
 
 All formulas live in [`src/materials.js`](src/materials.js) and are covered by unit tests.
@@ -58,6 +72,8 @@ All formulas live in [`src/materials.js`](src/materials.js) and are covered by u
 | Areal weight | (2/*p*)·(πd²/4)·1.04·7.93 g/cm³ | t · 1.19 g/cm³ |
 | Tightest bend radius | ≈ 2*p* + 10*d* | cold-bent ≈ 180·*t*, heat-formed ≈ 3·*t* |
 | Allowed stretch in the solver | +3 % / −15 % along wires, shear free | cold ±0.5 %, heat-formed +50 % / −20 % |
+
+![Cloud pendant at night: three layers of crumpled Mesh 40, with the mesh properties and formability check in the side panel](docs/cloud-pendant-night.png)
 
 See-through in the renderer depends on viewing angle: the open fraction shrinks with tan θ · *d*/*a*, so a fine mesh with thick wires turns opaque at folds sooner than a coarse thin-wire mesh — just like the real thing.
 
