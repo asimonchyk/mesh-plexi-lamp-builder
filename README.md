@@ -20,6 +20,33 @@ Layering is where the ideas come. Nest a mesh form inside an opal plexi bowl, ha
 
 When a design holds up, it leaves the screen with you: 1:1 SVG cut templates with dimensions and weights, ready for the laser or the shears; an STL in millimetres; a PNG for the mood board; and a project file to come back to.
 
+## Demo designs
+
+Ten lamps made in the builder. Download any project file and open it with **Export → Open project…** to take it apart, recolour it or use it as a starting point.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/designs/01-copper-peony.png" alt="Copper peony: Four drooping petal layers of copper-tone Mesh 80 around a brass bud."><br><b>Copper peony</b><br>Four drooping petal layers of copper-tone Mesh 80 around a brass bud. <a href="docs/designs/01-copper-peony.json">Project file</a></td>
+<td width="50%"><img src="docs/designs/02-brass-halo.png" alt="Brass halo: Three twisted brass rings of Mesh 20 over an opal diffuser, seen from above."><br><b>Brass halo</b><br>Three twisted brass rings of Mesh 20 over an opal diffuser, seen from above. <a href="docs/designs/02-brass-halo.json">Project file</a></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/designs/03-amber-tulip.png" alt="Amber tulip: A heat-formed amber plexi cup holding a crumpled brass core."><br><b>Amber tulip</b><br>A heat-formed amber plexi cup holding a crumpled brass core. <a href="docs/designs/03-amber-tulip.json">Project file</a></td>
+<td width="50%"><img src="docs/designs/04-black-nebula.png" alt="Black nebula: A coarse black Mesh 10 cloud around a glowing opal heart."><br><b>Black nebula</b><br>A coarse black Mesh 10 cloud around a glowing opal heart. <a href="docs/designs/04-black-nebula.json">Project file</a></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/designs/05-frosted-origami.png" alt="Frosted origami: Three frosted plexi folds with a fine steel mesh veil."><br><b>Frosted origami</b><br>Three frosted plexi folds with a fine steel mesh veil. <a href="docs/designs/05-frosted-origami.json">Project file</a></td>
+<td width="50%"><img src="docs/designs/06-indigo-wave.png" alt="Indigo wave: Three long mesh ribbons in custom shades of blue."><br><b>Indigo wave</b><br>Three long mesh ribbons in custom shades of blue. <a href="docs/designs/06-indigo-wave.json">Project file</a></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/designs/07-rose-bowl.png" alt="Rose bowl: Two nested mesh bowls in custom pinks on a table base."><br><b>Rose bowl</b><br>Two nested mesh bowls in custom pinks on a table base. <a href="docs/designs/07-rose-bowl.json">Project file</a></td>
+<td width="50%"><img src="docs/designs/08-smoke-and-gold.png" alt="Smoke & gold: A smoke plexi dome lined with brass mesh."><br><b>Smoke & gold</b><br>A smoke plexi dome lined with brass mesh. <a href="docs/designs/08-smoke-and-gold.json">Project file</a></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/designs/09-emerald-jellyfish.png" alt="Emerald jellyfish: A green mesh bell with twisting ribbon tentacles."><br><b>Emerald jellyfish</b><br>A green mesh bell with twisting ribbon tentacles. <a href="docs/designs/09-emerald-jellyfish.json">Project file</a></td>
+<td width="50%"><img src="docs/designs/10-opal-moon.png" alt="Opal moon: Two opal plexi cups forming an orb, belted with a steel mesh ring."><br><b>Opal moon</b><br>Two opal plexi cups forming an orb, belted with a steel mesh ring. <a href="docs/designs/10-opal-moon.json">Project file</a></td>
+</tr>
+</table>
+
 ## Features
 
 - **Layers**: add mesh or plexi sheets (disc/oval or rectangle), duplicate, hide, delete, stack by height, rotate and tilt.
