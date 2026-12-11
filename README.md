@@ -1,5 +1,7 @@
 # Mesh & Plexi Lamp Builder
 
+**Live demo: https://asimonchyk.github.io/mesh-plexi-lamp-builder/**
+
 Sketch lamp prototypes in the browser from **stainless steel woven wire mesh** and **plexiglass (acrylic) sheets**. Stack sheets layer by layer, shape them with a few sliders, sculpt them with the mouse, and check whether a real sheet could actually take that form before you cut anything.
 
 ![Flower pendant made of four fine mesh layers](docs/screenshot.png)
