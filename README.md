@@ -67,8 +67,6 @@ Any static web server works (ES modules do not load from `file://`):
 
 ```sh
 npm start            # serves on http://localhost:8080
-# or
-python3 -m http.server 8080
 ```
 
 To publish, enable **GitHub Pages → Source: GitHub Actions** in the repository settings; the included workflow deploys every push to `main`.

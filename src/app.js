@@ -280,7 +280,7 @@ $('#layerList').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li||e.t
  if(a==='vis'){L.visible=!L.visible;place(L)}else if(a==='del'){delLayer(L);return}else sel=L;renderAll()};
 let lDirty=false;const listLayer=t=>layers.find(l=>l.id==t.closest('li[data-id]')?.dataset.id);
 $('#layerList').addEventListener('input',e=>{const t=e.target,f=t.dataset.f,L=listLayer(t);if(!f||!L)return;
- if(f==='color'){if(!lDirty){pushUndo();lDirty=true}L.color=t.value;styleMat(L);if(L===sel)renderProps();return}
+ if(f==='color'){if(!lDirty){pushUndo();lDirty=true}L.color=t.value;styleMat(L);return}
  const v=Math.round(+t.value);if(!(v>=10&&v<=150))return;
  if(!lDirty){pushUndo();lDirty=true}L[f]=v;recompute(L,24);if(L===sel)renderProps();renderTotals()});
 $('#layerList').addEventListener('change',e=>{const t=e.target,f=t.dataset.f,L=listLayer(t);if(!f||!L)return;lDirty=false;
@@ -312,9 +312,8 @@ function renderProps(){
  const mat=L.kind==='mesh'
   ?select('mesh','Mesh',MESHES.map(m=>[m.id,m.name]),L.mesh)+MESHF.map(f=>slider(f,L)).join('')+select('metal','Finish',Object.entries(METALS).map(([k,m])=>[k,m.n]),L.metal)
   :select('finish','Finish',Object.entries(PLEXI).map(([k,m])=>[k,m.n]),L.finish)+select('thick','Thickness',[1,1.5,2,3,4,5].map(t=>[t,t+' mm']),L.thick)+select('form','Forming',[['heat','Heat-formed (oven / heat gun)'],['cold','Cold-bent (no heat)']],L.form);
- const colour=`<div class="f"><label for="p_color">Colour</label><input type="color" id="p_color" data-k="color" value="${baseColor(L)}"><button class="btn sm" id="aColor" title="Back to the colour of the finish"${L.color?'':' disabled'}>Reset</button></div>`;
  $('#props').innerHTML=`<h1 id="pName">${esc(L.name)}</h1><p class="sub">${L.kind==='mesh'?'Woven stainless wire mesh':'Acrylic sheet (PMMA)'}</p>
- <h2>Material</h2>${mat}${colour}<div class="facts" id="facts"></div><ul class="chk" id="chk"></ul>
+ <h2>Material</h2>${mat}<div class="facts" id="facts"></div><ul class="chk" id="chk"></ul>
  <div class="row"><button class="btn" id="aRelax" title="Pull the shape back to what the real sheet allows">Make it real</button><button class="btn" id="aFlat">Clear sculpting</button></div>
  <h2>Sheet as cut</h2>${select('shape','Shape',[['disc','Disc / oval'],['rect','Rectangle']],L.shape)}${SHEET.map(f=>slider(f,L)).join('')}
  <h2>Form</h2>${FORM.map(f=>slider(f,L)).join('')}<div class="row"><button class="btn sm" id="aRand">Random form</button></div>
@@ -342,18 +341,16 @@ $('#right').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||!
  if(!sDirty){pushUndo();sDirty=true}
  let v=t.type==='range'||k==='thick'?parseFloat(t.value):t.value;L[k]=v;
  if(t.type==='range'){const f=[...FORM,...PLACE,...SHEET,...MESHF].find(f=>f[0]===k);$('#o_'+k).textContent=fmt(v,f[4]<.1?2:f[4]<1?1:0)+f[5]}
- if((k==='finish'||k==='metal')&&L.color){L.color='';renderProps()}
+ if(k==='finish'||k==='metal')L.color='';
  if(k==='mesh'&&v!=='custom'){const m=MESHES.find(m=>m.id===v);L.ap=m.a;L.wire=m.d;renderProps()}
  if((k==='ap'||k==='wire')&&L.mesh!=='custom'){L.mesh='custom';$('#p_mesh').value='custom'}
- if(k==='color'){styleMat(L);$('#aColor').disabled=false}
- else if(PLACE.some(f=>f[0]===k))place(L);else{styleMat(L);if(k==='form'||k==='finish'||k==='thick')L.rt.bkey='';recompute(L,t.type==='range'?24:70)}
+ if(PLACE.some(f=>f[0]===k))place(L);else{styleMat(L);if(k==='form'||k==='finish'||k==='thick')L.rt.bkey='';recompute(L,t.type==='range'?24:70)}
  renderLayers();renderTotals();
 });
-$('#right').addEventListener('change',e=>{sDirty=false;const k=e.target.dataset.k;if(sel&&k&&k!=='color'&&!PLACE.some(f=>f[0]===k))recompute(sel);save()});
+$('#right').addEventListener('change',e=>{sDirty=false;const k=e.target.dataset.k;if(sel&&k&&!PLACE.some(f=>f[0]===k))recompute(sel);save()});
 $('#right').addEventListener('click',e=>{const id=e.target.id,L=sel;if(!L)return;
  if(id==='aDup')addLayer(L.kind,L);
  if(id==='aDel')delLayer(L);
- if(id==='aColor'){pushUndo();L.color='';styleMat(L);renderLayers();renderProps();save()}
  if(id==='aFlat'){pushUndo();L.off.fill(0);recompute(L);save()}
  if(id==='aRand'){pushUndo();Object.assign(L,{cup:+(Math.random()*1.2-.6).toFixed(2),ruffle:+(2+Math.random()*9).toFixed(1),waves:2+Math.floor(Math.random()*5),phase:Math.floor(Math.random()*360),twist:+(Math.random()*2-1).toFixed(2),lift:+(Math.random()*.6-.2).toFixed(2),noise:+(.2+Math.random()*.7).toFixed(2),seed:1+Math.floor(Math.random()*98)});recompute(L);renderProps();save()}
  if(id==='aRelax'){pushUndo();relax(L,80);syncOff(L);finish(L);save()}
@@ -374,8 +371,8 @@ $('#bMenu').onclick=e=>{e.stopPropagation();$('#menu').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('on')});
 $('#bLayers').onclick=()=>{$('#left').classList.toggle('open');$('#right').classList.remove('open')};
 $('#bEdit').onclick=()=>{$('#right').classList.toggle('open');$('#left').classList.remove('open')};
-// mobile: touching the 3D view closes the sliding panels
-$('#view').addEventListener('pointerdown',()=>{$('#left').classList.remove('open');$('#right').classList.remove('open')});
+// mobile: a tap anywhere outside the panels (and their toolbar buttons) closes them; capture phase, so canvas handlers can't swallow it
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#left,#right,#bLayers,#bEdit')){$('#left').classList.remove('open');$('#right').classList.remove('open')}},true);
 addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
  if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo();return}
