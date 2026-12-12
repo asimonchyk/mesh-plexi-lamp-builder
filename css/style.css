@@ -38,7 +38,12 @@ h1{font-size:17px;margin:0 0 2px;font-weight:700;letter-spacing:-.01em}
 .layers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .layers li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .layers li.sel{border-color:var(--acc);background:var(--acc2)}
-.layers .sw{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.layers .sw{width:22px;height:22px;padding:0;border-radius:5px;flex:none;border:1px solid rgba(0,0,0,.15);background:transparent;cursor:pointer}
+.layers .sw::-webkit-color-swatch-wrapper{padding:0}.layers .sw::-webkit-color-swatch{border:0;border-radius:4px}.layers .sw::-moz-color-swatch{border:0;border-radius:4px}
+.layers .sz{display:flex!important;align-items:center;gap:3px;margin-top:3px;white-space:nowrap}
+.layers .sz input{width:34px;flex:none;text-align:center;-moz-appearance:textfield;appearance:textfield;height:22px;padding:0 3px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);font:inherit;font-size:11px;font-variant-numeric:tabular-nums}
+.layers .sz input::-webkit-inner-spin-button,.layers .sz input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.layers .sz input:focus{outline:none;border-color:var(--acc)}
 .layers .nm{flex:1;line-height:1.2}.layers .nm small{display:block;color:var(--mute);font-size:11px}
 .layers button{border:0;background:transparent;cursor:pointer;width:30px;height:30px;border-radius:7px;color:var(--mute)}
 .layers button:hover{background:var(--line);color:var(--ink)}

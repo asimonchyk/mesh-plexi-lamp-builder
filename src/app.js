@@ -271,12 +271,20 @@ $('#gLight').onclick=()=>{G.light=!G.light;syncLamp();save()};
 $('#gScene').onclick=()=>{G.night=!G.night;syncLamp();save()};
 const swatch=baseColor;
 function meshName(L){return L.mesh==='custom'?`Mesh ${fmt(25.4/(L.ap+L.wire),0)}`:MESHES.find(m=>m.id===L.mesh).name.split(' ·')[0]}
-function desc(L){return (L.kind==='mesh'?`${meshName(L)} · ${METALS[L.metal].n}`:`${fmt(L.thick,1)} mm ${PLEXI[L.finish].n}`)+` · ${L.w}×${L.d} ${L.shape==='disc'?'disc':'sheet'}`}
+function desc(L){return L.kind==='mesh'?`${meshName(L)} · ${METALS[L.metal].n}`:`${fmt(L.thick,1)} mm ${PLEXI[L.finish].n}`}
+const sizeIn=(L,k)=>`<input type="number" data-f="${k}" min="10" max="150" step="1" value="${L[k]}" aria-label="${k==='w'?'Width':'Depth'}, cm">`;
 function renderLayers(){
- $('#layerList').innerHTML=layers.length?layers.map(L=>`<li data-id="${L.id}" class="${L===sel?'sel':''}"><span class="sw" style="background:${swatch(L)}"></span><span class="nm">${esc(L.name)}<small>${esc(desc(L))}</small></span><button data-a="vis" title="${L.visible?'Hide':'Show'}" aria-label="Toggle visibility">${L.visible?'◉':'○'}</button><button data-a="del" title="Delete" aria-label="Delete layer">✕</button></li>`).join(''):'<li style="cursor:default;color:var(--mute)">No layers yet. Add a sheet below.</li>';
+ $('#layerList').innerHTML=layers.length?layers.map(L=>`<li data-id="${L.id}" class="${L===sel?'sel':''}"><input type="color" class="sw" data-f="color" value="${swatch(L)}" title="Colour" aria-label="Layer colour"><span class="nm">${esc(L.name)}<small>${esc(desc(L))}</small><small class="sz">${sizeIn(L,'w')}×${sizeIn(L,'d')} cm ${L.shape==='disc'?'disc':'sheet'}</small></span><button data-a="vis" title="${L.visible?'Hide':'Show'}" aria-label="Toggle visibility">${L.visible?'◉':'○'}</button><button data-a="del" title="Delete" aria-label="Delete layer">✕</button></li>`).join(''):'<li style="cursor:default;color:var(--mute)">No layers yet. Add a sheet below.</li>';
 }
-$('#layerList').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const L=layers.find(l=>l.id==li.dataset.id);const a=e.target.closest('button')?.dataset.a;
+$('#layerList').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li||e.target.matches('input'))return;const L=layers.find(l=>l.id==li.dataset.id);const a=e.target.closest('button')?.dataset.a;
  if(a==='vis'){L.visible=!L.visible;place(L)}else if(a==='del'){delLayer(L);return}else sel=L;renderAll()};
+let lDirty=false;const listLayer=t=>layers.find(l=>l.id==t.closest('li[data-id]')?.dataset.id);
+$('#layerList').addEventListener('input',e=>{const t=e.target,f=t.dataset.f,L=listLayer(t);if(!f||!L)return;
+ if(f==='color'){if(!lDirty){pushUndo();lDirty=true}L.color=t.value;styleMat(L);if(L===sel)renderProps();return}
+ const v=Math.round(+t.value);if(!(v>=10&&v<=150))return;
+ if(!lDirty){pushUndo();lDirty=true}L[f]=v;recompute(L,24);if(L===sel)renderProps();renderTotals()});
+$('#layerList').addEventListener('change',e=>{const t=e.target,f=t.dataset.f,L=listLayer(t);if(!f||!L)return;lDirty=false;
+ if(f!=='color'){t.value=L[f];recompute(L)}save()});
 function addLayer(kind,from){pushUndo();const top=layers.reduce((m,L)=>Math.max(m,L.y),-4);
  const L=from?{...from,id:uid++,off:from.off.slice(),rt:null,name:from.name+' copy',rotY:(from.rotY+30)%360,y:from.y+2}:{...defaults(kind),y:layers.length?top+2:0};
  if(!from){const n=layers.filter(l=>l.kind===kind).length+1;L.name=(kind==='mesh'?'Mesh ':'Plexi ')+n;L.off=new Float32Array(NV*3)}
