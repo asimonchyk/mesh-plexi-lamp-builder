@@ -403,7 +403,7 @@ wrap.addEventListener('pointerdown',e=>{
  const h=pick(e);if(!h)return;
  const L=h.object.userData.L;if(sel!==L){sel=L;renderAll()}
  e.stopPropagation();e.preventDefault();controls.enabled=false;pushUndo();
- renderer.domElement.setPointerCapture?.(e.pointerId);
+ try{renderer.domElement.setPointerCapture(e.pointerId)}catch(err){} // best effort: a missing capture must not cancel the stroke
  if(UI.tool==='move'){stroke={t:'move',L,x:e.clientX,y:e.clientY,y0:L.y,r0:L.rotY};return}
  const nW=new THREE.Vector3();camera.getWorldDirection(nW);
  stroke={t:UI.tool,L,last:h.point.clone(),plane:new THREE.Plane().setFromNormalAndCoplanarPoint(nW,h.point)};
@@ -411,6 +411,10 @@ wrap.addEventListener('pointerdown',e=>{
 },true);
 const _p=new THREE.Vector3(),_q=new THREE.Quaternion(),_d=new THREE.Vector3();
 let pend=null;
+// iOS Safari: stop the page from scrolling, bouncing or zooming while dragging on the 3D view.
+// The app itself runs on pointer events, which still fire after these touches are cancelled.
+for(const t of['touchstart','touchmove'])view.addEventListener(t,e=>e.preventDefault(),{passive:false});
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault());
 wrap.addEventListener('pointermove',e=>{if(!e.target.closest('#view')&&!stroke)return;pend=e;});
 function processMove(e){
  if(!stroke){hover(e);return}
