@@ -374,6 +374,8 @@ $('#bMenu').onclick=e=>{e.stopPropagation();$('#menu').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('on')});
 $('#bLayers').onclick=()=>{$('#left').classList.toggle('open');$('#right').classList.remove('open')};
 $('#bEdit').onclick=()=>{$('#right').classList.toggle('open');$('#left').classList.remove('open')};
+// mobile: touching the 3D view closes the sliding panels
+$('#view').addEventListener('pointerdown',()=>{$('#left').classList.remove('open');$('#right').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
  if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo();return}
